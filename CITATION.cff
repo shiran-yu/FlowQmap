@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the paper below.
+title: 'FlowQmap: Flow Matching with Training-Free Physics Consistency for Fast Multi-Parametric
+  Quantitative MRI'
+authors:
+- family-names: Yu
+  given-names: Shiran
+  affiliation: University of Bristol
+- family-names: Achim
+  given-names: Alin
+  affiliation: University of Bristol
+- family-names: Golbabaee
+  given-names: Mohammad
+  affiliation: University of Bristol
+repository-code: https://github.com/shiran-yu/FlowQmap
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: 'FlowQmap: Flow Matching with Training-Free Physics Consistency for Fast
+    Multi-Parametric Quantitative MRI'
+  authors:
+  - family-names: Yu
+    given-names: Shiran
+    affiliation: University of Bristol
+  - family-names: Achim
+    given-names: Alin
+    affiliation: University of Bristol
+  - family-names: Golbabaee
+    given-names: Mohammad
+    affiliation: University of Bristol
+  year: 2027
+  collection-title: Proceedings of the AAAI Conference on Artificial Intelligence
+    (AAAI-27)

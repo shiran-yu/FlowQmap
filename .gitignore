@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+/outputs/
+/weights/
+/data/
+/wandb/
+/runs/
+*.log
+.ipynb_checkpoints/
+.DS_Store
+.claude/

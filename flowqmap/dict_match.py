@@ -1,0 +1,65 @@
+# (c) Mohammad Golbabaee 2024, University of Bristol
+import torch
+import scipy.io as sio
+
+
+class dict_match:
+    def __init__(self, param, device='cpu'):
+        with torch.no_grad():
+            dict_data = sio.loadmat(param['dir']['dict'])['dict']
+            dict = {'D': torch.tensor(dict_data['D'][0, 0], dtype=torch.float32),
+                    'V': torch.tensor(dict_data['V'][0, 0], dtype=torch.float32),
+                    'lut': torch.tensor(dict_data['lut'][0, 0], dtype=torch.float32),
+                    'normD': torch.tensor(dict_data['normD'][0, 0], dtype=torch.float32)
+                    }
+
+            del dict_data
+            print('MRF dictionary loaded.')
+
+            dict['D'] = dict['D'][:, :param['dim']['tsmi_shape'][0]]
+            self.Dm = (dict['D'] * dict['normD']).to(device)  # unnormalised SVD dictionary
+            self.Dnorm = torch.sqrt((torch.abs(self.Dm)**2).sum(dim=1))
+            self.Dm /= self.Dnorm.unsqueeze(1)
+            self.lut = dict['lut'].to(device)
+
+            self.nblocks = param['gdm']['nbatch']
+            self.device = device
+
+            del dict
+
+    def dm_apply(self, xm, **kwargs):
+        """Match complex TSMI [C, N] to the dictionary; return (q [Q+2, N], x [C, N], None, ind [N])."""
+        torch.cuda.empty_cache()
+
+        with torch.no_grad():
+            d, Q = self.lut.shape
+            xm = xm.t()
+            N, T = xm.shape
+            blockSize = N // self.nblocks
+
+            q = torch.zeros(N, Q, dtype=torch.float32, device=self.device)
+            ind = torch.zeros(N, dtype=torch.long, device=self.device)
+            pd = torch.zeros(N, dtype=torch.complex64, device=self.device)
+
+            for i in range(self.nblocks):
+                if i < self.nblocks - 1:
+                    cind = slice((i) * blockSize, (i + 1) * blockSize)
+                else:
+                    cind = slice(i * blockSize, N)
+
+                xb = xm[cind, :]
+                Nb = xb.shape[0]
+                prod = torch.mm(xb, self.Dm.to(torch.cfloat).conj().t())
+
+                _, ind[cind] = torch.max(torch.abs(prod), dim=1)
+                q[cind, :] = self.lut[ind[cind]]
+                pd[cind] = prod[torch.arange(Nb), ind[cind]]
+
+            del prod, xb, cind, xm
+            torch.cuda.empty_cache()
+
+            x = self.Dm[ind] * pd.unsqueeze(1)
+            pd /= self.Dnorm[ind]
+            q = torch.cat((q, torch.view_as_real(pd)), dim=1)
+
+            return q.t(), x.t(), None, ind.t()
