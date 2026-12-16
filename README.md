@@ -1,7 +1,7 @@
 <!-- paper-release:begin header -->
 # FlowQmap: Flow Matching with Training-Free Physics Consistency for Fast Multi-Parametric Quantitative MRI<br><sub>Official PyTorch Implementation</sub>
 
-arXiv: to appear&nbsp;[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-weights-yellow)](https://huggingface.co/shiran-yu/FlowQmap)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.24425-b31b1b.svg)](https://arxiv.org/abs/2612.24425)&nbsp;[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-weights-yellow)](https://huggingface.co/shiran-yu/FlowQmap)
 
 <p align="center"><img src="assets/teaser.png" width="100%"></p>
 
@@ -21,6 +21,8 @@ Not yet released: data preprocessing, from the raw Deli-CS scans to the R=4 and 
   author    = {Shiran Yu and Alin Achim and Mohammad Golbabaee},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)},
   year      = {2027},
+  eprint    = {2612.24425},
+  archivePrefix = {arXiv},
 }
 ```
 <!-- paper-release:end citation -->

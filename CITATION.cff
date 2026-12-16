@@ -31,3 +31,7 @@ preferred-citation:
   year: 2027
   collection-title: Proceedings of the AAAI Conference on Artificial Intelligence
     (AAAI-27)
+  identifiers:
+  - type: other
+    value: arXiv:2612.24425
+  url: https://arxiv.org/abs/2612.24425
